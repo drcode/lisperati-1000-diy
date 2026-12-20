@@ -118,6 +118,8 @@ display_rotate=1
 
 After those changes and a reboot, Raspbian should correctly display on the ultrawide LCD.
 
+If the settings above have no effect on a newer Raspbian, the OpenGL driver may be overriding them. Disable it with `sudo raspi-config` under Advanced Options, in the GL driver submenu, choose Legacy, then reboot. Ryan Burnside found the framebuffer settings ignored until the OpenGL driver was disabled.
+
 Another change you will want to make is to increase the console font size. Do this by editing `/etc/default/console-setup` to include the following:
 
 ```
